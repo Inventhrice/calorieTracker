@@ -80,7 +80,8 @@ func executeMigrationScript(filename string) error {
 		return err
 	} else {
 		tx, _ := Database.Begin()
-		for _, cmd := range strings.Split(string(data), ";") {
+		for _, cmd := range strings.SplitAfter(string(data), ";") {
+			cmd = strings.TrimSpace(cmd)
 			if cmd != "" {
 				if _, err := tx.Exec(cmd); err != nil {
 					tx.Rollback()
